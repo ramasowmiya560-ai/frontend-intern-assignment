@@ -1,21 +1,21 @@
-type SideBarProps= {
-    title: string;
-};
-export default function SideBar({title}:SideBarProps) {
+// type SideBarProps= {
+//     title: string;
+// };
+export default function SideBar() {
     return (
-        <aside className ="border p-4 bg-gray-900 rounded-xl">
+        <aside className ="border p-6 bg-gray-900 rounded-xl h-full">
         
 
-        <h2 className="font-bold mb-4">
+        <h2 className="text-xl font-bold mb-6">
             Dashboard
         </h2>
 
 
         <ul className="space-y-3">
 
-            <li>Courses</li>
-            <li>Activity</li>
-            <li>Settings</li>
+            <li className="cursor-poiner hover:text-blue-400">Courses</li>
+            <li className="cursor-poiner hover:text-blue-400">Activity</li>
+            <li className="cursor-poiner hover:text-blue-400">Settings</li>
 
         </ul>   
         </aside>

@@ -14,15 +14,15 @@ export default function Home() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
 
         {/* SideBar */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:block h-full">
           <SideBar />
         </div>
 
-        <section className="col-span-3 border p-4">
+        <section className="lg:col-span-3 border p-4 h-full">
 
           
         
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           {/* Hero Tile */}
           <div className="col-span-2">  
