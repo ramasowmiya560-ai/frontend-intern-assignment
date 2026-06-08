@@ -1,25 +1,23 @@
 export default function Loading() {
   return (
-    <main className="min-h-screen p-6 bg-black text-white">
+    <main className="min-h-screen bg-black p-6">
+      <div className="grid gap-4">
 
-      <div className="animate-pulse space-y-4">
+        <div className="h-32 rounded-xl bg-gray-800 animate-pulse"></div>
 
-        <div className="h-32 bg-gray-800 rounded-xl"></div>
+        <div className="grid md:grid-cols-2 gap-4">
 
-        <div className="grid grid-cols-2 gap-4">
+          <div className="h-40 rounded-xl bg-gray-800 animate-pulse"></div>
 
-          <div className="h-40 bg-gray-800 rounded-xl"></div>
+          <div className="h-40 rounded-xl bg-gray-800 animate-pulse"></div>
 
-          <div className="h-40 bg-gray-800 rounded-xl"></div>
+          <div className="h-40 rounded-xl bg-gray-800 animate-pulse"></div>
 
-          <div className="h-40 bg-gray-800 rounded-xl"></div>
-
-          <div className="h-40 bg-gray-800 rounded-xl"></div>
+          <div className="h-40 rounded-xl bg-gray-800 animate-pulse"></div>
 
         </div>
 
       </div>
-
     </main>
   );
 }

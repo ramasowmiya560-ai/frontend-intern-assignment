@@ -62,9 +62,9 @@ border-gray-700
 rounded-xl
 p-5
 shadow-lg
-
-  "
->
+hover:border-blue-500
+transition-all
+">
 
 
             <div className="mb-3">

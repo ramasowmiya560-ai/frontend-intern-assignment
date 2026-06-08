@@ -18,8 +18,7 @@ export default async function Home() {
     .from("Courses")
     .select("*");
 
-  console.log("COURSES:", courses);
-console.log("ERROR:", error);
+  
 
 if (error) {
   return (
@@ -82,7 +81,7 @@ if (error) {
       </div>
 
 
-      <BottomNav />
+     <BottomNav />
 
     </main>
   );
