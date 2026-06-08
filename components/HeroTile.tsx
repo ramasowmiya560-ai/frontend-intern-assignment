@@ -1,6 +1,12 @@
 export default function HeroTile() {
     return (
-        <article className ="bg-gray-900 border border-gray-700 p-6 rounded-xl">
+        <article className="
+  bg-gradient-to-r
+  from-purple-900
+  to-blue-900
+  rounded-xl
+  p-6
+">
 
 
             <h2 className="text-3xl font-bold mb-4">Welcome to the Learning Platform</h2>

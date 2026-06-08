@@ -13,9 +13,9 @@ export default function SideBar() {
 
         <ul className="space-y-3">
 
-            <li className="cursor-poiner hover:text-blue-400">Courses</li>
-            <li className="cursor-poiner hover:text-blue-400">Activity</li>
-            <li className="cursor-poiner hover:text-blue-400">Settings</li>
+            <li className="cursor-pointer hover:text-blue-400">Courses</li>
+            <li className="cursor-pointer hover:text-blue-400">Activity</li>
+            <li className="cursor-pointer hover:text-blue-400">Settings</li>
 
         </ul>   
         </aside>

@@ -1,56 +1,74 @@
 import CourseCard from "../components/CourseCard";
 import HeroTile from "../components/HeroTile";
-
 import ActivityTile from "../components/ActivityTile";
+import SideBar from "../components/SideBar";
+import supabase from "../lib/supabase";
 
-import SideBar from "../components/SideBar";  
+type Course = {
+  id: string;
+  title: string;
+  progress: number;
+  icon_name: string;
+};
 
+export default async function Home() {
+  const { data: courses, error } = await supabase
+    .from("Courses")
+    .select("*");
 
-export default function Home() {
+  console.log("COURSES:", courses);
+console.log("ERROR:", error);
+
+if (error) {
   return (
-    
+    <main className="p-6 text-red-500">
+      {error.message}
+    </main>
+  );
+}
+
+  const courseList = courses as Course[];
+
+  return (
     <main className="min-h-screen p-6 bg-black text-white">
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
 
-        {/* SideBar */}
+        {/* Sidebar */}
         <div className="hidden lg:block h-full">
           <SideBar />
         </div>
 
+        {/* Main Content */}
         <section className="lg:col-span-3 border p-4 h-full">
 
-          
-        
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-          {/* Hero Tile */}
-          <div className="col-span-2">  
-            <HeroTile />
-          </div>
-            
+            {/* Hero Tile */}
+            <div className="md:col-span-2">
+              <HeroTile />
+            </div>
 
-            {/* CourseCard */}
-            <CourseCard  title ="React Course"  progress={70}/>
-            <CourseCard title="Next.js Course" progress={70}/>
-            <CourseCard progress={70} title="TypeScript Course"/>
-            <CourseCard progress={70} title="Tailwind CSS Course"/>
-
+            {/* Dynamic Course Cards */}
+            {courseList?.map((course) => (
+              <CourseCard
+                key={course.id}
+                title={course.title}
+                progress={course.progress}
+              />
+            ))}
 
             {/* Activity Tile */}
-
-            <div className="col-span-2">
+            <div className="md:col-span-2">
               <ActivityTile />
+            </div>
 
           </div>
 
-        </div>
         </section>
-      
-</div>
-      </main>
 
-      
-      );
+      </div>
+
+    </main>
+  );
 }
-
