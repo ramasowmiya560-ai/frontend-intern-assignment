@@ -1,23 +1,69 @@
-// type SideBarProps= {
-//     title: string;
-// };
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+
 export default function SideBar() {
-    return (
-        <aside className ="border p-6 bg-gray-900 rounded-xl h-full">
-        
+  const [active, setActive] = useState("Courses");
 
-        <h2 className="text-xl font-bold mb-6">
-            Dashboard
-        </h2>
+  const items = [
+    "Courses",
+    "Activity",
+    "Settings"
+  ];
 
+  return (
+    <aside className="border p-6 bg-gray-900 rounded-xl h-full">
 
-        <ul className="space-y-3">
+      <h2 className="text-xl font-bold mb-6">
+        Dashboard
+      </h2>
 
-            <li className="cursor-pointer hover:text-blue-400">Courses</li>
-            <li className="cursor-pointer hover:text-blue-400">Activity</li>
-            <li className="cursor-pointer hover:text-blue-400">Settings</li>
+      <ul className="space-y-2">
 
-        </ul>   
-        </aside>
-    );
+        {items.map((item) => (
+
+          <li
+            key={item}
+            onClick={() => setActive(item)}
+            className="
+              relative
+              cursor-pointer
+              px-3
+              py-2
+              rounded-lg
+            "
+          >
+
+            {active === item && (
+
+              <motion.div
+                layoutId="sidebar-highlight"
+                className="
+                  absolute
+                  inset-0
+                  bg-blue-600
+                  rounded-lg
+                "
+                transition={{
+                  type: "spring",
+                  stiffness: 200,
+                  damping: 20,
+                }}
+              />
+
+            )}
+
+            <span className="relative z-10">
+              {item}
+            </span>
+
+          </li>
+
+        ))}
+
+      </ul>
+
+    </aside>
+  );
 }

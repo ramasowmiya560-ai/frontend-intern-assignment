@@ -1,0 +1,25 @@
+"use client";
+
+export default function BottomNav() {
+  return (
+    <nav
+      className="
+        fixed
+        bottom-0
+        left-0
+        right-0
+        bg-gray-900
+        border-t
+        border-gray-700
+        p-4
+        flex
+        justify-around
+        lg:hidden
+      "
+    >
+      <button>Courses</button>
+      <button>Activity</button>
+      <button>Settings</button>
+    </nav>
+  );
+}

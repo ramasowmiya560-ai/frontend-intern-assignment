@@ -3,6 +3,8 @@ import HeroTile from "../components/HeroTile";
 import ActivityTile from "../components/ActivityTile";
 import SideBar from "../components/SideBar";
 import supabase from "../lib/supabase";
+import StatsTile from "../components/StatsTile";
+import BottomNav from "../components/BottomNav";
 
 type Course = {
   id: string;
@@ -49,25 +51,38 @@ if (error) {
               <HeroTile />
             </div>
 
+            {/* Stats Tile */}
+
+            <StatsTile
+  totalCourses={courseList.length}
+/>
+
             {/* Dynamic Course Cards */}
-            {courseList?.map((course) => (
-              <CourseCard
-                key={course.id}
-                title={course.title}
-                progress={course.progress}
-              />
+            {courseList?.map((course, index) => (
+          <CourseCard
+  key={course.id}
+  title={course.title}
+  progress={course.progress}
+  iconName={course.icon_name}
+  delay={index * 0.2}
+/>
+
+              
             ))}
 
             {/* Activity Tile */}
-            <div className="md:col-span-2">
-              <ActivityTile />
-            </div>
+          <div className="md:col-span-2">
+  <ActivityTile />
+</div>
 
           </div>
 
         </section>
 
       </div>
+
+
+      <BottomNav />
 
     </main>
   );
